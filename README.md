@@ -81,7 +81,9 @@ A nice result arises that ![E_trial.png](E_trial.png) =
 
 Substituting ![psi_trial.png](psi_trial.png)
 into the definition of ![E_trial.png](E_trial.png) and minimizing ![E_trial.png](E_trial.png) by setting dE = 0 yields a system of linear equations:  
-![variational_principle_systemsofeq.png](variational_principle_systemsofeq.png) or H**c** = ES**c**
+![variational_principle_systemsofeq.png](variational_principle_systemsofeq.png) 
+
+or H**c** = ES**c**
 
 The above is a generalized eigenvalue problem, which can be solved relatively simply using the idea that 
 det(H-ES) = 0 or: 
