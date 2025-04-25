@@ -54,7 +54,7 @@ Use the built-in continuous integration in GitLab.
 ## Description
 
 _**What is Hückel Molecular Orbital Theory?**_
-![localized-and-delocalized-electrons-in-dienes.png](../Images%20and%20Equations/localized-and-delocalized-electrons-in-dienes.png)
+![localized-and-delocalized-electrons-in-dienes.png](Images%20and%20Equations/localized-and-delocalized-electrons-in-dienes.png)
 
 (_Image from: Chemistry Steps_)
 
@@ -63,36 +63,36 @@ Hückel Molecular Orbital (HMO) theory is a simplified quantum mechanical method
 In HMO theory, this delocalized π system can be modeled as a quantum "box" in which electrons reside. The larger the box (i.e., the more conjugated atoms), the more spatial freedom the electrons have, which reduces electron-electron repulsion and lowers the molecule’s overall energy.
 
 At the heart of quantum chemistry is **the time-independent Schrödinger equation**: 
-![Schrodinger eq.png](../Images%20and%20Equations/Schrodinger%20eq.png)
+![Schrodinger eq.png](Images%20and%20Equations/Schrodinger%20eq.png)
 
 Here 
 Ψ(𝑥) is the wavefunction or mathematical representation of the electron and 
-![H_hat.png](../Images%20and%20Equations/H_hat.png) represents the Hamiltonian operator, typically written as:
-![hamiltonian.png](../Images%20and%20Equations/hamiltonian.png)
+![H_hat.png](Images%20and%20Equations/H_hat.png) represents the Hamiltonian operator, typically written as:
+![hamiltonian.png](Images%20and%20Equations/hamiltonian.png)
 
 Solving this equation yields quantized (or discrete) energy levels. Analytical solutions to the Schrödinger equation can be found for single-electron systems. However, for systems with more than one electron (like conjugated molecules), solving this exactly becomes intractable. Instead, we must find a way to approximate the solution.  
 
 One common approximation method is the linear variational principle, which assumes a trial wavefunction that is a linear combination of basis functions: 
-![variational_principe_sum.png](../Images%20and%20Equations/variational_principe_sum.png)
+![variational_principe_sum.png](Images%20and%20Equations/variational_principe_sum.png)
 
-A nice result arises that ![E_trial.png](../Images%20and%20Equations/E_trial.png) =
+A nice result arises that ![E_trial.png](Images%20and%20Equations/E_trial.png)
 
-![E_trial_value.png](../Images%20and%20Equations/E_trial_value.png)
+![E_trial_value.png](Images%20and%20Equations/E_trial_value.png)
 
-Substituting ![psi_trial.png](../Images%20and%20Equations/psi_trial.png)
-into the definition of ![E_trial.png](../Images%20and%20Equations/E_trial.png) and minimizing ![E_trial.png](../Images%20and%20Equations/E_trial.png) by setting dE = 0 yields a system of linear equations:  
-![variational_principle_systemsofeq.png](../Images%20and%20Equations/variational_principle_systemsofeq.png) 
+Substituting ![psi_trial.png](Images%20and%20Equations/psi_trial.png)
+into the definition of ![E_trial.png](Images%20and%20Equations/E_trial.png) and minimizing ![E_trial.png](Images%20and%20Equations/E_trial.png) by setting dE = 0 yields a system of linear equations:  
+![variational_principle_systemsofeq.png](Images%20and%20Equations/variational_principle_systemsofeq.png) 
 
 or H**c** = ES**c**
 
 The above is a generalized eigenvalue problem, which can be solved relatively simply using the idea that 
 det(H-ES) = 0 or: 
-![eigenvalueproblem_solution.png](../Images%20and%20Equations/eigenvalueproblem_solution.png)
+![eigenvalueproblem_solution.png](Images%20and%20Equations/eigenvalueproblem_solution.png)
 
 Solving this determinant yields a characteristic polynomial whose roots are the approximate energy levels of the system.  
 
 In HMO theory, several key assumptions are made to simplify the determinant even further:  
-1. Basis functions: ![psi_trial.png](../Images%20and%20Equations/psi_trial.png)= the p-orbitals part of the conjugated p-system (orthogonal to the plane of the molecule), which are normalized. 
+1. Basis functions: ![psi_trial.png](Images%20and%20Equations/psi_trial.png)= the p-orbitals part of the conjugated p-system (orthogonal to the plane of the molecule), which are normalized. 
 2. 𝐻𝑖𝑗 = 𝛼 when i = j (on-site energy of an electron on atom i). 
 3. 𝐻𝑖𝑗 = 𝛽 when two atoms are neighboring one another.  
    - In a linear molecule, this means that j = i + 1 only, but in cyclic systems, j = i + 1, and when i = 1, j = n and i = n, j = 1. 
