@@ -53,11 +53,10 @@ When you're ready to make this README your own, just edit this file and use the 
 Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
 ## Using Python to Perform Hückel Molecular Orbital Calculations
-Choose a self-explaining name for your project.
+
 
 ## Description
-
-![](/Users/kayleeruth/PycharmProjects/PythonProject/math-260-final-project/conjugated diene.png)
+![localized-and-delocalized-electrons-in-dienes.png](localized-and-delocalized-electrons-in-dienes.png)
 
 ## Badges
 On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
