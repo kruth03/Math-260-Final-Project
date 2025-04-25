@@ -75,7 +75,7 @@ Solving this equation yields quantized (or discrete) energy levels. Analytical s
 One common approximation method is the linear variational principle, which assumes a trial wavefunction that is a linear combination of basis functions: 
 ![variational_principe_sum.png](Images%20and%20Equations/variational_principe_sum.png)
 
-A nice result arises that ![E_trial.png](Images%20and%20Equations/E_trial.png)
+A nice result arises that ![E_trial.png](Images%20and%20Equations/E_trial.png)=
 
 ![E_trial_value.png](Images%20and%20Equations/E_trial_value.png)
 
