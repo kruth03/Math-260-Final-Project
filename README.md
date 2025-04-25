@@ -55,7 +55,7 @@ Use the built-in continuous integration in GitLab.
 
 _**What is Hückel Molecular Orbital Theory?**_
 ![localized-and-delocalized-electrons-in-dienes.png](localized-and-delocalized-electrons-in-dienes.png)
-From: Chemistry Steps
+(_Image from: Chemistry Steps_)
 
 Hückel Molecular Orbital (HMO) theory is a simplified quantum mechanical method used to approximate the energy levels of π (pi) molecular orbitals in conjugated systems. These systems consist of alternating double and single bonds, with overlapping p-orbitals orthogonal to the molecular plane. The π electrons in these systems are delocalized, meaning they are shared across multiple atoms rather than localized between specific pairs.
 
@@ -73,8 +73,7 @@ Solving this equation yields quantized (or discrete) energy levels. Analytical s
 
 One common approximation method is the linear variational principle, which assumes a trial wavefunction that is a linear combination of basis functions: 
 ![variational_principe_sum.png](variational_principe_sum.png)
-A nice result arises that 
-![E_trial.png](E_trial.png) = ![E_trial_value.png](E_trial_value.png)
+A nice result arises that ![E_trial.png](E_trial.png) = ![E_trial_value.png](E_trial_value.png)
 
 Substituting ![psi_trial.png](psi_trial.png)
 into the definition of ![E_trial.png](E_trial.png) and minimizing ![E_trial.png](E_trial.png) by setting dE = 0 yields a system of linear equations:  
