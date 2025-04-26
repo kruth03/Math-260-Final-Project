@@ -118,7 +118,17 @@ On some READMEs, you may see small images that convey metadata, such as whether 
 
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+For instance, let's look at a 4 atom example, 1,3-butadiene: 
+![butadiene.png](Images%20and%20Equations/butadiene.png)
+
+Carbon 1 is connected to carbon 2 (1,2 entry should be 1)
+Carbon 2 is connected to carbons 1 and 3 (2,1 and 2,3 entries should be 1)
+Carbon 3 is connected to carbons 2 and 4 (3,2 and 2,4 entries should be 1)
+Carbon 4 is connected to carbon 3 (4,3 entry should be 1)
+Therefore, the adjacency matrix for 1,3-butadiene will appear as follows: 
+                     ![butadieneadjmatrix.png](Images%20and%20Equations/butadieneadjmatrix.png)   
+
+
 
 ## Roadmap
 If you have ideas for releases in the future, it is a good idea to list them in the README.
