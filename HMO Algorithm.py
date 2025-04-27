@@ -79,6 +79,9 @@ def solve_huckel(huckel_matrix):
     :return: a tuple of eigenvalues and eigenvectors (the eigenvalues represent the MO energies, and the eigenvectors
     represent the MOs themselves).
     """
+    energies, orbitals = np.linalg.eigh(huckel_matrix) # the numpy linalg.eigh function solves for the eigenvalues and
+    # eigenvectors of the input matrix. In this case, the eigenvalues are the energies of the molecular orbitals, which
+    # are the eigenvectors.
     return (energies, orbitals)
 
 def total_pi_energy(energies, num_Pi_electrons):
@@ -89,17 +92,51 @@ def total_pi_energy(energies, num_Pi_electrons):
     conjugated system will be calculated (i.e. only two electrons per MO, filling lowest orbital to highest orbital).
     :return: A floating-point value sum of the total π-molecular orbital energy (E_total)
     """
+    # In symmetric molecules, sometimes molecular orbitals can be degenerate or have the same energy. In this case, the
+    # orbitals fill according to Hund's rule, which means putting one electron in each degenerate MO and then pairing.
+
+    n = len(energies)
+    tol = 1e-16 # establish the tolerance (machine epsilon) difference between energies that classifies orbitals as degenerate.
+    E_total = 0
+    i = 0 # index over the energies (eigenvalues)
+
+    while num_Pi_electrons > 0 and i < n:
+        # find degenerate orbitals (orbitals with the same energy/eigenvalue)
+        degenerate_index = [i]
+        for j in range(i+1, n):
+            if abs(energies[j] - energies[i] < tol):
+                degenerate_index.append(j)
+            else:
+                break
+        num_degenerate = len(degenerate_index)
+        if num_Pi_electrons >= 2 * num_degenerate:
+            # Fill all degenerate orbitals with 2 electrons each
+            E_total += 2 * np.sum(energies[degenerate_index])
+            num_Pi_electrons -= 2 * num_degenerate # recalculate the number of remaining pi electrons after filling.
+        elif num_Pi_electrons >= num_degenerate:
+            # fill each degenerate orbital with 1 electron (in accordance with Hund's rule).
+            E_total += np.sum(energies[degenerate_index])
+            num_Pi_electrons -= num_degenerate # recalculate the number of pi electrons remaining after filling (with only 1 e-).
+        else:
+            E_total += np.sum(energies[degenerate_index[:num_Pi_electrons]])
+            num_Pi_electrons = 0
+        i += num_degenerate
+
     return E_total
 
-def rel_stability(E_total, n_ethene):
+def rel_stability(E_total, n, alpha = 0):
     """
     :param E_total:total π-MO energy of the conjugated system of the molecule, a floating point number.
-    :param n_ethene: number of ethene molecules that each have a defined pi-MO energy of 2α, where α = 0.
+    :param n: number of carbon atoms within the  molecule, used to calculate the number of ethene molecules needed for
+    the calculation.
     function: calculate the difference between the total approximated π-MO energy for the molecule of choice and n ethene
     molecules (the simplest conjugated molecule with two carbon atoms); this is supposed to represent the stabilization
     of conjugation.
     :return: a floating-point value representing the change in energy between E_total and n_ethene molecules.
     """
+    n_ethene = n/2 # calculates the number of ethene molecules needed to approximate the energy difference caused by
+    # conjugation -- ethene has two carbon atoms thus n / 2 yields the number of ethene molecules that approximate the system.
+    E_stabilization = E_total - n_ethene * 2 * alpha
     return E_stabilization
 
 if __name__ == "__main__":
