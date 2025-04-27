@@ -37,7 +37,7 @@ def adjacency_matrix(n):
                 if any(x not in (0,1) for x in row):
                     print(f" Only 0s and 1s are permitted; you entered {row}. Try again.")
                     continue
-                matrix.append(row)
+                matrix.append(row) # append rows to the matrix list, to be turned into a numpy array in the return statement.
                 break
 
             except ValueError:
@@ -46,6 +46,19 @@ def adjacency_matrix(n):
     adjacency_matrix = np.array(matrix)
     return adjacency_matrix
 
+def generate_adjacency_matrix(n):
+    """
+    For linear conjugated molecules (atoms are connected in a "string") an algorithm can be made to generate the
+    adjacency matrix so that the user does not have to do it by hand. This can be tedious for molecules with n > 6 carbon
+    atoms.
+    :param n: integer input number of carbon atoms within the molecule.
+    :return: an n x n numpy adjacency matrix representing the connectivity of the molecule in matrix form.
+    """
+    linear_adj_matrix = np.zeros((n,n), dtype = int)
+    for i in range(n-1):
+        linear_adj_matrix[i, i+1] = 1
+        linear_adj_matrix[i+1, 1] = 1
+        return linear_adj_matrix
 
 def huckel_matrix(adjacency_matrix, alpha = 0, beta = -1):
     """
@@ -138,7 +151,7 @@ def rel_stability(E_total, n, alpha = 0):
     E_stabilization = E_total - n_ethene * 2 * alpha
     return E_stabilization
 
-def HMO_calculation():
+def HMO_calculation1():
     """
     Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified molecule.
     :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
@@ -146,7 +159,7 @@ def HMO_calculation():
     n = int(input("Enter the number of carbon atoms: "))
     num_Pi_electrons = int(input("Enter the number of pi electrons: "))
 
-    adj_mat = adjacency_matrix(n)
+    adj_mat = generate_adjacency_matrix(n)
     huckel_mat = huckel_matrix(adj_mat,alpha = 0, beta = -1)
     energies, orbitals = solve_huckel(huckel_mat)
     E_total = total_pi_energy(energies, num_Pi_electrons)
@@ -163,11 +176,11 @@ if __name__ == "__main__":
    n_ethene molecules.
    """
    # 1) E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
-   butadiene = HMO_calculation() # n = 4, pi electrons = 4
-   hexatriene = HMO_calculation() # n = 6, pi electrons = 6
-   octatetraene = HMO_calculation() # n = 8, pi electrons = 8
-   decapentaene = HMO_calculation() # n = 10, pi electrons = 10
-   dodecahexaene = HMO_calculation() # n = 12, pi electrons = 12
+   butadiene = HMO_calculation1() # n = 4, pi electrons = 4
+   hexatriene = HMO_calculation1() # n = 6, pi electrons = 6
+   octatetraene = HMO_calculation1() # n = 8, pi electrons = 8
+   decapentaene = HMO_calculation1() # n = 10, pi electrons = 10
+   dodecahexaene = HMO_calculation1() # n = 12, pi electrons = 12
 
 
 
