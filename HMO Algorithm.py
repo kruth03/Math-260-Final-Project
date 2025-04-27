@@ -27,25 +27,24 @@ def adjacency_matrix():
     print("Enter the adjacency matrix row by row, separating entries with spaces (entries should be 0 or 1): ")
     print("An example for a 4-atom conjugated molecule (1,3-butadiene) first row (carbons 1 and 2 are bonded) : 0 1 0 0")
 
-    rows = [] # intializes a blank list that can be appended later with the row inputs from the user.
+    matrix = [] # intializes a blank list that can be appended later with the row inputs from the user.
     for i in range(n):
         while True:
-            user_input = input(f"Row {i+1}: ").strip()
-            entries = user_input.split()
-            if len(entries) != n:
-                print(f"The row must have exactly {n} entries. Try again.") # ensures that the row has n entries.
-                continue
             try:
-                row = [int(x) for x in entries] # setting up a conditional to test non 0 or 1 integer values input by the user.
+                row = list(map(int, input(f"Row {i+1}: ").split()))
+                if len(row) != n:
+                    print(f"The row must have exactly {n} entries. Try again.") # ensures that the row has n entries.
+                    continue
                 if any(x not in (0,1) for x in row):
                     print(f" Only 0s and 1s are permitted; you entered {row}. Try again.")
                     continue
-                rows.append(row)
+                matrix.append(row)
                 break
+
             except ValueError:
                 print("Invalid input. Only integers 0 and 1 are allowed.")
 
-    adjacency_matrix = np.array(rows)
+    adjacency_matrix = np.array(matrix)
     return adjacency_matrix
 
 
@@ -96,31 +95,31 @@ def total_pi_energy(energies, num_Pi_electrons):
     # orbitals fill according to Hund's rule, which means putting one electron in each degenerate MO and then pairing.
 
     n = len(energies)
-    tol = 1e-16 # establish the tolerance (machine epsilon) difference between energies that classifies orbitals as degenerate.
+    tol = 1e-16 # tolerance (machine epsilon) difference between energies that classifies orbitals as degenerate.
     E_total = 0
-    i = 0 # index over the energies (eigenvalues)
+    i = 0
 
     while num_Pi_electrons > 0 and i < n:
         # find degenerate orbitals (orbitals with the same energy/eigenvalue)
-        degenerate_index = [i]
+        deg_index = [i]
         for j in range(i+1, n):
-            if abs(energies[j] - energies[i] < tol):
-                degenerate_index.append(j)
+            if abs(energies[j] - energies[i]) < tol:
+                deg_index.append(j)
             else:
                 break
-        num_degenerate = len(degenerate_index)
-        if num_Pi_electrons >= 2 * num_degenerate:
-            # Fill all degenerate orbitals with 2 electrons each
-            E_total += 2 * np.sum(energies[degenerate_index])
-            num_Pi_electrons -= 2 * num_degenerate # recalculate the number of remaining pi electrons after filling.
-        elif num_Pi_electrons >= num_degenerate:
+        num_deg = len(deg_index)
+        if num_Pi_electrons >= 2 * num_deg:
+            # Fill all degenerate orbitals
+            E_total += 2 * np.sum(energies[deg_index])
+            num_Pi_electrons -= 2 * num_deg # recalculate the number of remaining pi electrons after filling.
+        elif num_Pi_electrons >= num_deg:
             # fill each degenerate orbital with 1 electron (in accordance with Hund's rule).
-            E_total += np.sum(energies[degenerate_index])
-            num_Pi_electrons -= num_degenerate # recalculate the number of pi electrons remaining after filling (with only 1 e-).
+            E_total += np.sum(energies[deg_index])
+            num_Pi_electrons -= num_deg # recalculate the number of pi electrons remaining after filling (with only 1 e-).
         else:
-            E_total += np.sum(energies[degenerate_index[:num_Pi_electrons]])
+            E_total += np.sum(energies[deg_index[:num_Pi_electrons]])
             num_Pi_electrons = 0
-        i += num_degenerate
+        i += num_deg
 
     return E_total
 
@@ -143,7 +142,10 @@ if __name__ == "__main__":
    """
    Main function where we can test out the algorithm and plot the increase in stabilization as the number of C atoms in
    the conjugated system increases.
+   1) Let's look at how increasing the number of carbons within a molecule increases the relative stability compared to 
+   n_ethene molecules.
    """
+   # 1)
    adj = adjacency_matrix()
    huckel = huckel_matrix(adj)
 
