@@ -57,8 +57,8 @@ def generate_adjacency_matrix(n):
     linear_adj_matrix = np.zeros((n,n), dtype = int)
     for i in range(n-1):
         linear_adj_matrix[i, i+1] = 1
-        linear_adj_matrix[i+1, 1] = 1
-        return linear_adj_matrix
+        linear_adj_matrix[i+1, i] = 1
+    return linear_adj_matrix
 
 def huckel_matrix(adjacency_matrix, alpha = 0, beta = -1):
     """
@@ -176,11 +176,14 @@ if __name__ == "__main__":
    n_ethene molecules.
    """
    # 1) E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
-   butadiene = HMO_calculation1() # n = 4, pi electrons = 4
-   hexatriene = HMO_calculation1() # n = 6, pi electrons = 6
-   octatetraene = HMO_calculation1() # n = 8, pi electrons = 8
-   decapentaene = HMO_calculation1() # n = 10, pi electrons = 10
-   dodecahexaene = HMO_calculation1() # n = 12, pi electrons = 12
+   # butadiene = HMO_calculation1() # n = 4, pi electrons = 4
+   # hexatriene = HMO_calculation1() # n = 6, pi electrons = 6
+   # octatetraene = HMO_calculation1() # n = 8, pi electrons = 8
+   # decapentaene = HMO_calculation1() # n = 10, pi electrons = 10
+   # dodecahexaene = HMO_calculation1() # n = 12, pi electrons = 12
+
+
+   print(generate_adjacency_matrix(4))
 
 
 
