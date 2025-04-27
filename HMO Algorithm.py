@@ -11,6 +11,9 @@ To reiterate, I would like to address the following goals within my algorithm fo
 4. Analyze how conjugation affects molecular stability—does it increase linearly, exponentially, or neither?
     a. Subgoal: analyze another effect of conjugation by visualizing the change in the gap between the highest occupied MO (HOMO) and lowest unoccupied MO (LUMO).
 """
+import numpy as np
+import matplotlib as plt
+import math
 
 def adjacency_matrix():
     """
@@ -19,6 +22,29 @@ def adjacency_matrix():
     function: creates the adjacency matrix which encodes the connectivity of the molecule
     :return: numpy array of the adjacency matrix
     """
+    n = int(input("Enter the number of carbon atoms: "))
+    print("Enter the adjacency matrix row by row, separating entries with spaces (entries should be 0 or 1): ")
+    print("An example for a 4-atom conjugated molecule (1,3-butadiene) first row (carbons 1 and 2 are bonded) : 0 1 0 0")
+
+    rows = []
+    for i in range(n):
+        while True:
+            user_input = input(f"Row {i+1}: ").strip()
+            entries = user_input.split()
+            if len(entries) != n:
+                print(f"The row must have exactly {n} entries. Try again.")
+                continue
+            try:
+                row = [int(x) for x in entries]
+                if any(x not in (0,1) for x in row):
+                    print(f" Only 0s and 1s are permitted; you entered {row}. Try again.")
+                    continue
+                rows.append(row)
+                break
+            except ValueError:
+                print("Invalid input. Only integers 0 and 1 are allowed.")
+
+    adjacency_matrix = np.array(rows)
     return adjacency_matrix
 
 
@@ -70,3 +96,6 @@ if __name__ == "__main__":
    Main function where we can test out the algorithm and plot the increase in stabilization as the number of C atoms in
    the conjugated system increases.
    """
+   adj = adjacency_matrix()
+
+
