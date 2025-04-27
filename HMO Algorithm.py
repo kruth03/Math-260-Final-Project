@@ -12,10 +12,10 @@ To reiterate, I would like to address the following goals within my algorithm fo
     a. Subgoal: analyze another effect of conjugation by visualizing the change in the gap between the highest occupied MO (HOMO) and lowest unoccupied MO (LUMO).
 """
 import numpy as np
-import matplotlib as plt
-import math
+# import matplotlib as plt
+# import math
 
-def adjacency_matrix():
+def adjacency_matrix(n):
     """
     inputs: user-defined (within the terminal) number of atoms = n, the dimension of the matrix. The user then inputs
     the adjacency matrix where alpha (i = j) = 0, and beta (atoms are connected, so i+1 = j or i = 1, j = n and i = n, j = 1) = 1
@@ -23,7 +23,6 @@ def adjacency_matrix():
     :return: numpy array of the adjacency matrix
     """
     # Various prompts explaining how the user should input the rows of the adjacency matrix.
-    n = int(input("Enter the number of carbon atoms: "))
     print("Enter the adjacency matrix row by row, separating entries with spaces (entries should be 0 or 1): ")
     print("An example for a 4-atom conjugated molecule (1,3-butadiene) first row (carbons 1 and 2 are bonded) : 0 1 0 0")
 
@@ -113,7 +112,7 @@ def total_pi_energy(energies, num_Pi_electrons):
             E_total += 2 * np.sum(energies[deg_index])
             num_Pi_electrons -= 2 * num_deg # recalculate the number of remaining pi electrons after filling.
         elif num_Pi_electrons >= num_deg:
-            # fill each degenerate orbital with 1 electron (in accordance with Hund's rule).
+            # fill degenerate orbital with 1 electron (in accordance with Hund's rule).
             E_total += np.sum(energies[deg_index])
             num_Pi_electrons -= num_deg # recalculate the number of pi electrons remaining after filling (with only 1 e-).
         else:
@@ -133,9 +132,27 @@ def rel_stability(E_total, n, alpha = 0):
     of conjugation.
     :return: a floating-point value representing the change in energy between E_total and n_ethene molecules.
     """
+
     n_ethene = n/2 # calculates the number of ethene molecules needed to approximate the energy difference caused by
     # conjugation -- ethene has two carbon atoms thus n / 2 yields the number of ethene molecules that approximate the system.
     E_stabilization = E_total - n_ethene * 2 * alpha
+    return E_stabilization
+
+def HMO_calculation():
+    """
+    Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified molecule.
+    :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
+    """
+    n = int(input("Enter the number of carbon atoms: "))
+    num_Pi_electrons = int(input("Enter the number of pi electrons: "))
+
+    adj_mat = adjacency_matrix(n)
+    huckel_mat = huckel_matrix(adj_mat,alpha = 0, beta = -1)
+    energies, orbitals = solve_huckel(huckel_mat)
+    E_total = total_pi_energy(energies, num_Pi_electrons)
+    E_stabilization = rel_stability(E_total, n, alpha = 0)
+
+    print(f"E_stabilization = {E_stabilization}")
     return E_stabilization
 
 if __name__ == "__main__":
@@ -145,9 +162,13 @@ if __name__ == "__main__":
    1) Let's look at how increasing the number of carbons within a molecule increases the relative stability compared to 
    n_ethene molecules.
    """
-   # 1)
-   adj = adjacency_matrix()
-   huckel = huckel_matrix(adj)
+   # 1) E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
+   butadiene = HMO_calculation() # n = 4, pi electrons = 4
+   hexatriene = HMO_calculation() # n = 6, pi electrons = 6
+   octatetraene = HMO_calculation() # n = 8, pi electrons = 8
+   decapentaene = HMO_calculation() # n = 10, pi electrons = 10
+   dodecahexaene = HMO_calculation() # n = 12, pi electrons = 12
+
 
 
 
