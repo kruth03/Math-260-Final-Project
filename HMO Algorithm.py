@@ -22,20 +22,21 @@ def adjacency_matrix():
     function: creates the adjacency matrix which encodes the connectivity of the molecule
     :return: numpy array of the adjacency matrix
     """
+    # Various prompts explaining how the user should input the rows of the adjacency matrix.
     n = int(input("Enter the number of carbon atoms: "))
     print("Enter the adjacency matrix row by row, separating entries with spaces (entries should be 0 or 1): ")
     print("An example for a 4-atom conjugated molecule (1,3-butadiene) first row (carbons 1 and 2 are bonded) : 0 1 0 0")
 
-    rows = []
+    rows = [] # intializes a blank list that can be appended later with the row inputs from the user.
     for i in range(n):
         while True:
             user_input = input(f"Row {i+1}: ").strip()
             entries = user_input.split()
             if len(entries) != n:
-                print(f"The row must have exactly {n} entries. Try again.")
+                print(f"The row must have exactly {n} entries. Try again.") # ensures that the row has n entries.
                 continue
             try:
-                row = [int(x) for x in entries]
+                row = [int(x) for x in entries] # setting up a conditional to test non 0 or 1 integer values input by the user.
                 if any(x not in (0,1) for x in row):
                     print(f" Only 0s and 1s are permitted; you entered {row}. Try again.")
                     continue
@@ -57,6 +58,16 @@ def huckel_matrix(adjacency_matrix, alpha = 0, beta = -1):
     :param beta: Resonance integral -- interaction of p-orbitals has a stabilization factor (-1) when two p-orbitals interact.
     :return: numpy array of the Hückel Matrix
     """
+    n = len(adjacency_matrix) # sets up an index with which we can create a Huckel matrix that is the same size as the
+    # adjacency matrix.
+    huckel_matrix = np.zeros((n, n)) # create a matrix of 0 that is n x n (same dimension as the adjacency matrix).
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                huckel_matrix[i][j] = alpha # this fills the diagonals of the Huckel matrix with alpha (0)
+            elif adjacency_matrix[i][j] == 1:
+                huckel_matrix[i][j] = beta # this fills each entry where resonance would occur (adjacent atoms) with beta (-1).
+    print(f"The Huckel Matrix for the molecule is: \n {huckel_matrix}") # prints the Huckel matrix for the user to visualize.
     return huckel_matrix
 
 def solve_huckel(huckel_matrix):
@@ -97,5 +108,7 @@ if __name__ == "__main__":
    the conjugated system increases.
    """
    adj = adjacency_matrix()
+   huckel = huckel_matrix(adj)
+
 
 
