@@ -12,7 +12,7 @@ To reiterate, I would like to address the following goals within my algorithm fo
     a. Subgoal: analyze another effect of conjugation by visualizing the change in the gap between the highest occupied MO (HOMO) and lowest unoccupied MO (LUMO).
 """
 import numpy as np
-# import matplotlib as plt
+import matplotlib.pyplot as plt
 # import math
 
 def adjacency_matrix(n):
@@ -151,13 +151,11 @@ def rel_stability(E_total, n, alpha = 0):
     E_stabilization = E_total - n_ethene * 2 * alpha
     return E_stabilization
 
-def HMO_calculation1():
+def HMO_calculation1(n, num_Pi_electrons):
     """
     Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified molecule.
     :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
     """
-    n = int(input("Enter the number of carbon atoms: "))
-    num_Pi_electrons = int(input("Enter the number of pi electrons: "))
 
     adj_mat = generate_adjacency_matrix(n)
     huckel_mat = huckel_matrix(adj_mat,alpha = 0, beta = -1)
@@ -174,16 +172,31 @@ if __name__ == "__main__":
    the conjugated system increases.
    1) Let's look at how increasing the number of carbons within a molecule increases the relative stability compared to 
    n_ethene molecules.
+    - First, the E_stabilization will be calculated for 5 conjugated molecules, with increasing numbers of carbon atoms
+    and pi electrons. 
+    - Second, the E_stabilization as a function of carbon atoms (n) will be plotted to show how increasing conjugation
+    lowers the energy of the molecule.
    """
-   # 1) E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
-   # butadiene = HMO_calculation1() # n = 4, pi electrons = 4
-   # hexatriene = HMO_calculation1() # n = 6, pi electrons = 6
-   # octatetraene = HMO_calculation1() # n = 8, pi electrons = 8
-   # decapentaene = HMO_calculation1() # n = 10, pi electrons = 10
-   # dodecahexaene = HMO_calculation1() # n = 12, pi electrons = 12
+   # 1a) Calculate E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
+   ethene = HMO_calculation1(2,2) # n = 2, pi electrons = 2
+   butadiene = HMO_calculation1(4,4) # n = 4, pi electrons = 4
+   hexatriene = HMO_calculation1(6,6) # n = 6, pi electrons = 6
+   octatetraene = HMO_calculation1(8,8) # n = 8, pi electrons = 8
+   decapentaene = HMO_calculation1(10,10) # n = 10, pi electrons = 10
+   dodecahexaene = HMO_calculation1(12,12) # n = 12, pi electrons = 12
 
+    # 1b) Plot E_stabilization versus number of carbon atoms (n)
+   E_values = np.array([ethene, butadiene, hexatriene, octatetraene, decapentaene, dodecahexaene])
+   n_values = np.array([2, 4, 6, 8, 10, 12])
+   plt.plot(n_values, E_values, marker='o')
+   plt.xlabel('Number of Carbon atoms (n)')
+   plt.ylabel('E_stabilization')
+   plt.title("Conjugation Stabilization vs the Number of Carbon Atoms")
+   plt.grid(True)
 
-   print(generate_adjacency_matrix(4))
+   plt.savefig('Conjugation stabilization vs number of carbon atoms.png')
+   plt.show()
+
 
 
 
