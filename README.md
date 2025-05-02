@@ -126,7 +126,11 @@ test_case = HMO_calculation1(2,2)
 
 Ethene, the molecule that is used to calculate the E_stabilization values in HMO_calculation1(n, num_Pi_electrons) and HMO_calculation2(n, num_Pi_electrons), has an analytical HMO Theory solution that can be found easily on the internet. Ethene has two carbon atoms and two pi-electrons within its system of conjugation, therefore the Huckel Matrix would be a 2 x 2 matrix. The well-characterized pi-molecular orbital energy for ethene is 2beta. 
 In this algorithm, 𝛽 = -1. Therefore, by running: HMO_calculation1(2,2) and receiving an output of E_stabilization = -2.0, the helper functions and HMO_calculation1() function can be considered correct.
+
 ![ethene.png](Images%20and%20Equations/ethene.png)
+
+The lewis structure representation of ethene (from Chemistry LibreTexts)
+
 
 **References:**
 
