@@ -175,7 +175,8 @@ if __name__ == "__main__":
     - First, the E_stabilization will be calculated for 5 conjugated molecules, with increasing numbers of carbon atoms
     and pi electrons. 
     - Second, the E_stabilization as a function of carbon atoms (n) will be plotted to show how increasing conjugation
-    lowers the energy of the molecule.
+    lowers the energy of the molecule. The lower the energy of the molecule compared to n/2 number of ethene molecules, 
+    the more negative E_stabilization will be.
    """
    # 1a) Calculate E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
    ethene = HMO_calculation1(2,2) # n = 2, pi electrons = 2
