@@ -116,8 +116,12 @@ To ensure the functions and helper functions are working correctly, consider the
 
 test_case = HMO_calculation1(2,2)
 
-1) Ethene, the molecule that is used to calculate the E_stabilization values in HMO_calculation1(n, num_Pi_electrons) and HMO_calculation2(n, num_Pi_electrons), has an analytical HMO Theory solution that can be found easily on the internet. Ethene has two carbon atoms and two pi-electrons within its system of conjugation, therefore the Huckel Matrix would be a 2 x 2 matrix. The well-characterized pi-molecular orbital energy for ethene is 2beta. 
+Ethene, the molecule that is used to calculate the E_stabilization values in HMO_calculation1(n, num_Pi_electrons) and HMO_calculation2(n, num_Pi_electrons), has an analytical HMO Theory solution that can be found easily on the internet. Ethene has two carbon atoms and two pi-electrons within its system of conjugation, therefore the Huckel Matrix would be a 2 x 2 matrix. The well-characterized pi-molecular orbital energy for ethene is 2beta. 
 In this algorithm, beta = -1. Therefore, by running: HMO_calculation1(2,2) and receiving an output of E_stabilization = -2.0, the helper functions and HMO_calculation1() function can be considered correct.
+
+References:
+
+(3) (1)4.13C: Hückel MO Theory. Chemistry LibreTexts. https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/04%3A_Experimental_techniques/4.13%3A_Computational_Methods/4.13C%3A_Huckel_MO_Theory.
 ## Roadmap
 If you have ideas for releases in the future, it is a good idea to list them in the README.
 
