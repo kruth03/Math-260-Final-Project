@@ -30,7 +30,7 @@ Use the built-in continuous integration in GitLab.
 
 
 ## Description
-This project is designed to calculate the relative energies of the molecular orbitals of a linear or cyclic conjugated carbon compound. Conjugation plays a role in stabilizing molecules, and is an important concept that manny chemistry students are introduced to. However, it is incredibly hard to fully grasp what stability actually means, or to what degree conjugation reduces the energy of a molecule: so the goal of this algorithm is to demonstrate and visualize the stabilizing-effect of lengthening the chain of conjugation. 
+This project is designed to calculate the relative energies of the molecular orbitals of a linear or cyclic conjugated carbon compound. Conjugation plays a role in stabilizing molecules, and is an important concept that many introductory chemistry students are introduced to. However, it is incredibly hard to fully grasp what stability actually means, or to what degree conjugation reduces the energy of a molecule: so the goal of this algorithm is to demonstrate and visualize the stabilizing-effect of lengthening the chain of conjugation within various carbon-containing molecules. 
 
 ## Background
 _**What is Hückel Molecular Orbital Theory?**_
@@ -111,11 +111,17 @@ The HMO_calculation1(n, num_Pi_electrons) function embeds all of the necessary h
 
 For the case of 1,3-butadiene, you would call: HMO_calculation1(4,4). After running the code, you should see the following output: 
 
+## Testing 
+To ensure the functions and helper functions are working correctly, consider the following test case: 
 
+test_case = HMO_calculation1(2,2)
+
+1) Ethene, the molecule that is used to calculate the E_stabilization values in HMO_calculation1(n, num_Pi_electrons) and HMO_calculation2(n, num_Pi_electrons), has an analytical HMO Theory solution that can be found easily on the internet. Ethene has two carbon atoms and two pi-electrons within its system of conjugation, therefore the Huckel Matrix would be a 2 x 2 matrix. The well-characterized pi-molecular orbital energy for ethene is 2beta. 
+In this algorithm, beta = -1. Therefore, by running: HMO_calculation1(2,2) and receiving an output of E_stabilization = -2.0, the helper functions and HMO_calculation1() function can be considered correct.
 ## Roadmap
 If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-## Authors and acknowledgment
+## Authors and acknowledgments
 I want to thank Dr. Crifo for an amazing semester of Math 260 and for teaching me about the awesome-ness of Python!
 
 
