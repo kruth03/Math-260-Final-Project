@@ -94,9 +94,34 @@ As the number of atoms in a conjugated system increases, calculating π-molecula
 
 (2)Donald Allen Macquarrie; John Douglas Simon. Physical Chemistry: A Molecular Approach; Sausalito, Calif. Univ. Science Books, 1997. 
 
-## Features 
-The following functions and methods are implemented in the HMO algorithm: 
-1. 
+## Features
+This project implements a physical chemistry concept, Hückel Molecular Orbital (HMO) Theory to approximate π-molecular orbital energies 
+of linear and cyclic conjugated molecules. It also allows for comparison of these relative energies to a number of ethene molecules that
+approximate the system as isolated (rather than conjugated) π-bonds, yielding E_stabilization values. The following features are included: 
+* **Linear and Cyclic Conjugation Support:** Users can specify the number of carbon atoms and π-electrons in both linear and cyclic molecules.
+
+
+* **Adjacency Matrix Construction:** Automatically generates the appropriate connectivity matrix based on user input of the molecule type (the 'mode').
+  * Additional support allows the user to input a custom adjacency matrix if desired (by leaving the third input in HMO_calculation() blank).
+
+
+* **Molecular Orbital Analysis:** 
+  * Uses np.linalg.eigh() to diagonalize the generated Hückel matrix and calculate orbital energies (eigenvalues).
+  * Handles degenerate (same) energy orbitals/close eigenvalue clustering using a grouping-method that incorporates a tolerance.
+  * Sorts and fills orbitals from low to high energy, following key physical chemistry principles (Aufbau, Pauli Exclusion, Hund's Rule).
+
+
+* **Total π-Energy Calculation:** Computes the total π-electron energy of the system from the eigenvalues of the filled molecular orbitals. 
+
+
+* **Stabilization Energy Estimation:** Compares the computed total π-electron energy to a reference linear system (ethene) to estimate the stabilization of conjugation.
+
+
+* **Test Cases/Validation:** Includes test cases for validation of the algorithm against molecules with either analytical or near-analytical/well-characterized HMO theory solutions like ethene and benzene.
+
+
+* Tolerance/Machine Epsilon Awareness: Floating point comparisons implement np.isclose() to avoid false conclusions drawn from test cases. 
+  * This is ESPECIALLY important for solutions that are numerically approximated (once n becomes very large).
 
 ## Usage
 For instance, let's look at a linear 4 atom example, 1,3-butadiene: 
