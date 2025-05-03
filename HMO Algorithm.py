@@ -228,7 +228,7 @@ if __name__ == "__main__":
    """
    # assign beta = -1
    beta = -1
-
+   print("=== Linear Conjugated Molecules ===\n")
    # 1a) Calculate E_stabilization between LINEAR conjugated molecules with Ethene being the zero-point of energy.
    ethene = HMO_calculation(2,2, 'linear') # n = 2, pi electrons = 2
    butadiene = HMO_calculation(4,4,'linear') # n = 4, pi electrons = 4
@@ -243,13 +243,28 @@ if __name__ == "__main__":
    plt.plot(n_values, E_values, marker='o')
    plt.xlabel('Number of Carbon atoms (n)')
    plt.ylabel('E_stabilization')
-   plt.title("Conjugation Stabilization vs the Number of Carbon Atoms")
+   plt.title("Linear Conjugation Stabilization vs the Number of Carbon Atoms")
    plt.grid(True)
 
-   # plt.savefig('Conjugation stabilization vs number of carbon atoms.png')
+   # plt.savefig('Linear conjugation stabilization vs number of carbon atoms.png')
    plt.show()
+   print("=== Cyclic Conjugated Molecules ===\n")
+   # 2a) Calculate E_stabilization between CYCLIC conjugated molecules and n ethene molecules.
+   cyclopropenyl_cation = HMO_calculation(3,2, 'cyclic')
+   benzene = HMO_calculation(6,6,'cyclic')
+   cycloheptatrienyl_cation = HMO_calculation(7, 6, 'cyclic')
+   cyclononatetraenyl_anion = HMO_calculation(9, 10, 'cyclic')
 
-   # 2) Calculate E_stabilization between CYCLIC conjugated molecules and n ethene molecules.
+  # 2b) Plot E_stabilization vs the number of carbon atoms (n)
+   E_values = np.array([cyclopropenyl_cation, benzene, cycloheptatrienyl_cation, cyclononatetraenyl_anion])
+   n_values = np.array([3,6,7,9])
+   plt.plot(n_values, E_values, marker='o')
+   plt.xlabel('Number of Carbon atoms (n)')
+   plt.ylabel('E_stabilization')
+   plt.title("Cyclic Conjugation Stabilization vs the Number of Carbon Atoms")
+   plt.grid(True)
+   plt.savefig('Cyclic conjugation stabilization vs number of carbon atoms')
+   plt.show()
 
    # 3a) Test Case: Ethene ( n = 2, num_Pi_electrons = -2)
 
