@@ -69,11 +69,7 @@ As the number of atoms in a conjugated system increases, calculating π-molecula
 3. Compare the energy of the system to the sum of n-ethene’s π-MO energies (as a reference), 
 4. Analyze how conjugation affects molecular stability—does it increase linearly, exponentially, or neither? 
 
-**_References_**:
 
-(1)Gevorg, D. S. Conjugated, Cumulated, and Isolated Dienes. Chemistry Steps. https://www.chemistrysteps.com/resonance-and-conjugated-dienes/.  
-
-(2)Donald Allen Macquarrie; John Douglas Simon. Physical Chemistry: A Molecular Approach; Sausalito, Calif. Univ. Science Books, 1997. 
 
 ## Features
 This project implements a physical chemistry concept, Hückel Molecular Orbital (HMO) Theory to approximate π-molecular orbital energies 
@@ -107,6 +103,8 @@ approximate the system as isolated (rather than conjugated) π-bonds, yielding E
 ## Usage
 For instance, let's look at a linear 4 atom example, 1,3-butadiene: 
 ![butadiene.png](Images%20and%20Equations/butadiene.png)
+
+
 Numbered lewis structure representation of 1,3-butadiene (**_from: Molecule of the Month - Butadiene_**)
 
 
