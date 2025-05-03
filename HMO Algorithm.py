@@ -9,7 +9,7 @@ To reiterate, I would like to address the following goals within my algorithm fo
     a. Fill the molecular orbitals with the number of π-electrons according to the Pauli Exclusion Principle and Aufbau Principle (important rules that describe the quantum mechanical behavior of electrons).
 3. Compare the energy of the system to the sum of ethene’s π-MO energies (as a reference).
 4. Analyze how conjugation affects molecular stability—does it increase linearly, exponentially, or neither?
-    a. Subgoal: analyze another effect of conjugation by visualizing the change in the gap between the highest occupied MO (HOMO) and lowest unoccupied MO (LUMO).
+   change-- I removed the final subgoal that I had in the code plan!
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -81,7 +81,8 @@ def huckel_matrix(adjacency_matrix, alpha = 0, beta = -1):
     the molecule into code. Alpha and beta being predetermined allows for simpler calculations and easier comparison of
     molecules rather than using their actual experimental values (which would be floating point numbers).
     :param alpha: Coulomb integral -- relative energy determination (of an isolated p-orbital)
-    :param beta: Resonance integral -- interaction of p-orbitals has a stabilization factor (-1) when two p-orbitals interact.
+    :param beta: Resonance integral -- interaction of p-orbitals has a stabilization factor (-1) when two p-orbitals
+    interact constructively.
     :return: numpy array of the Hückel Matrix
     """
     n = len(adjacency_matrix) # sets up an index with which we can create a Huckel matrix that is the same size as the
@@ -113,15 +114,15 @@ def solve_huckel(huckel_matrix):
 def total_pi_energy(energies, num_Pi_electrons):
     """
     :param energies: numpy array of MO energies (eigenvalues)
-    :param num_Pi_electrons: an integer float of the molecule's number of pi electrons.
-    function: using ideas from quantum mechanics (the Pauli Exclusion and Aufbau Principles), the total energy of the pi
+    :param num_Pi_electrons: an integer float of the molecule's number of π electrons.
+    function: using ideas from quantum mechanics (the Pauli Exclusion and Aufbau Principles), the total energy of the π
     conjugated system will be calculated (i.e. only two electrons per MO, filling lowest orbital to highest orbital).
     :return: A floating-point value sum of the total π-molecular orbital energy (E_total)
     """
     """
        :param energies: numpy array of MO energies (eigenvalues)
-       :param num_Pi_electrons: an integer float of the molecule's number of pi electrons.
-       function: using ideas from quantum mechanics (the Pauli Exclusion and Aufbau Principles), the total energy of the pi
+       :param num_Pi_electrons: an integer float of the molecule's number of π electrons.
+       function: using ideas from quantum mechanics (the Pauli Exclusion and Aufbau Principles), the total energy of the π
        conjugated system will be calculated (i.e. only two electrons per MO, filling lowest orbital to highest orbital).
        :return: A floating-point value sum of the total π-molecular orbital energy (E_total)
        """
@@ -145,11 +146,11 @@ def total_pi_energy(energies, num_Pi_electrons):
         if num_Pi_electrons >= 2 * num_deg:
             # Fill all degenerate orbitals
             E_total += 2 * np.sum(energies[deg_index])
-            num_Pi_electrons -= 2 * num_deg  # recalculate the number of remaining pi electrons after filling.
+            num_Pi_electrons -= 2 * num_deg  # recalculate the number of remaining π electrons after filling.
         elif num_Pi_electrons >= num_deg:
             # fill degenerate orbital with 1 electron (in accordance with Hund's rule).
             E_total += np.sum(energies[deg_index])
-            num_Pi_electrons -= num_deg  # recalculate the number of pi electrons remaining after filling (with only 1 e-).
+            num_Pi_electrons -= num_deg  # recalculate the number of π electrons remaining after filling (with only 1 e-).
         else:
             E_total += np.sum(energies[deg_index[:num_Pi_electrons]])
             num_Pi_electrons = 0
@@ -180,7 +181,7 @@ def HMO_calculation(n, num_Pi_electrons, mode = 'linear'):
     """
     Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified linear molecule.
     :param n: number of carbon atoms within the molecule
-    :param num_Pi_electrons: number of pi electrons within the molecule (2*number of double bonds).
+    :param num_Pi_electrons: number of π electrons within the molecule (2*number of double bonds).
     :param mode: allows the user to input what kind of molecule is being investigated (linear, cyclic) which dictates
     how the adjacency matrix is created/which helper function is used.
     :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
@@ -197,7 +198,7 @@ def HMO_calculation(n, num_Pi_electrons, mode = 'linear'):
 
     huckel_mat = huckel_matrix(adj_mat, alpha=0, beta=-1) # calculate the huckel matrix using the predefined helper function.
     energies, orbitals = solve_huckel(huckel_mat) # calculate the energies and orbitals via the predefined helper function.
-    E_total = total_pi_energy(energies, num_Pi_electrons) # calculate the total pi-molecular energy via the predefined helper function.
+    E_total = total_pi_energy(energies, num_Pi_electrons) # calculate the total π-molecular orbital energy via the predefined helper function.
     E_stabilization = rel_stability(E_total, n) # calculate the relative stability of the molecule compared to n/2-ethene molecules
     # using the predefined helper function.
 
@@ -208,23 +209,23 @@ if __name__ == "__main__":
    """
    Main function where we can test out the algorithm and plot the increase in stabilization as the number of C atoms in
    the conjugated system increases, test the functions, and explore the algorithm in general!
-   
+   pi
    1) Let's look at how increasing the number of carbons within a linear molecule increases the relative stability compared to 
    n_ethene molecules.
     - First, the E_stabilization will be calculated for 5 conjugated molecules, with increasing numbers of carbon atoms
-    and pi electrons. 
+    and π electrons. 
     - Second, the E_stabilization as a function of carbon atoms (n) will be plotted to show how increasing conjugation
     lowers the energy of the molecule. The lower the energy of the molecule compared to n/2 number of ethene molecules, 
     the more negative E_stabilization will be.
     
    2) Now, we can investigate the role of conjugation in stabilizing a cyclic conjugated molecule. 
-   - E_stabilization will be calculated for each cyclic molecule, with increasing numbers of carbon atoms and pi electrons.
+   - E_stabilization will be calculated for each cyclic molecule, with increasing numbers of carbon atoms and π electrons.
    - Then, E_stabilization as a function of carbon atoms (n) will be plotted to show how increasing conjugation (generally)
    lowers the energy of the molecule. Keep note of two special cases where n = 6 and n = 7.
    
    3) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
    correctly, a few test cases have been created within the main function. 
-   - a) This test case calculates the molecular orbital energy of ethene, the molecule being used within the E_stabilization 
+   - a) This test case calculates the π molecular orbital energy of ethene, the molecule being used within the E_stabilization 
    calculations. The analytical HMO theory solution for ethene is 2𝛽, thus the expected outcome after running the test 
    case should be E_total = -2.0 and E_stabilization = 0.0
    - b) This test case calculates the molecular orbital energy of an incredibly long molecule. It ensures that the code
