@@ -84,7 +84,7 @@ As the number of atoms in a conjugated system increases, calculating π-molecula
 
 1. Build and solve the Hückel matrix for any conjugated system with n atoms 
 2. Output the molecular orbital energies, 
-3. Compare the energy of the system to the sum of ethene’s π-MO energies (as a reference), 
+3. Compare the energy of the system to the sum of n-ethene’s π-MO energies (as a reference), 
 4. Analyze how conjugation affects molecular stability—does it increase linearly, exponentially, or neither? 
 
 **_References_**:
@@ -129,7 +129,7 @@ In this algorithm, 𝛽 = -1. Therefore, by running: HMO_calculation1(2,2) and r
 
 ![ethene.png](Images%20and%20Equations/ethene.png)
 
-The lewis structure representation of ethene (from Chemistry LibreTexts)
+The lewis structure representation of ethene (_from: Chemistry LibreTexts_)
 
 
 **References:**

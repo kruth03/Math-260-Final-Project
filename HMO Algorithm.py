@@ -5,7 +5,7 @@ Hückel Molecular Orbital Theory Algorithm
 To reiterate, I would like to address the following goals within my algorithm for solving HMO energy approximations for conjugated systems:
 1. Build and solve the Hückel matrix for any conjugated system with n atoms
     Subgoal: allow for user input of unique adjacency matrices (i.e. unique Hückel matrices).
-2. Output the sorted molecular orbital energies
+2. Output the total molecular orbital energy of the molecule
     a. Fill the molecular orbitals with the number of π-electrons according to the Pauli Exclusion Principle and Aufbau Principle (important rules that describe the quantum mechanical behavior of electrons).
 3. Compare the energy of the system to the sum of ethene’s π-MO energies (as a reference).
 4. Analyze how conjugation affects molecular stability—does it increase linearly, exponentially, or neither?
@@ -13,7 +13,6 @@ To reiterate, I would like to address the following goals within my algorithm fo
 """
 import numpy as np
 import matplotlib.pyplot as plt
-# import math
 
 def adjacency_matrix(n):
     """
@@ -46,8 +45,9 @@ def adjacency_matrix(n):
     adjacency_matrix = np.array(matrix)
     return adjacency_matrix
 
-def generate_adjacency_matrix(n):
+def generate_adjacency_matrix_linear(n):
     """
+    NEW FUNCTION (not within code plan):
     For linear conjugated molecules (atoms are connected in a "string") an algorithm can be made to generate the
     adjacency matrix so that the user does not have to do it by hand. This can be tedious for molecules with n > 6 carbon
     atoms.
@@ -56,9 +56,24 @@ def generate_adjacency_matrix(n):
     """
     linear_adj_matrix = np.zeros((n,n), dtype = int)
     for i in range(n-1):
-        linear_adj_matrix[i, i+1] = 1
-        linear_adj_matrix[i+1, i] = 1
+        linear_adj_matrix[i, i+1] = 1 # ensures that the i, i+1 entry is 1 (these atoms are connected)
+        linear_adj_matrix[i+1, i] = 1 # ensures that the i+1, i entry is 1 (since these atoms are connected)
     return linear_adj_matrix
+
+def generate_adjacency_matrix_cyclic(n):
+    """
+    NEW FUNCTION (not within code plan):
+    For cyclic conjugated molecules (atoms are connected in a "ring") an algorithm can be made to generate the
+    adjacency matrix so that the user does not have to do it by hand. This can be tedious for molecules with n > 6 carbon
+    atoms.
+    :param n: integer input number of carbon atoms within the molecule.
+    :return: an n x n numpy adjacency matrix representing the connectivity of the molecule in matrix form.
+    """
+    cyclic_adj_matrix = np.zeros((n,n), dtype = int)
+    for i in range (n):
+        cyclic_adj_matrix[i][(i - 1) % n] = 1 # connects the current atom to the previous atom
+        cyclic_adj_matrix[i][(i + 1) % n] = 1 # connects the current atom to the previous atom
+    return cyclic_adj_matrix
 
 def huckel_matrix(adjacency_matrix, alpha = 0, beta = -1):
     """
@@ -132,51 +147,73 @@ def total_pi_energy(energies, num_Pi_electrons):
             E_total += np.sum(energies[deg_index[:num_Pi_electrons]])
             num_Pi_electrons = 0
         i += num_deg
+    print(f"the total π-molecular orbital energy for the molecule is {E_total}")
 
     return E_total
-
-def rel_stability(E_total, n, alpha = 0):
+def rel_stability(E_total, n):
     """
     :param E_total:total π-MO energy of the conjugated system of the molecule, a floating point number.
     :param n: number of carbon atoms within the  molecule, used to calculate the number of ethene molecules needed for
-    the calculation.
+    the relative stability calculation.
     function: calculate the difference between the total approximated π-MO energy for the molecule of choice and n ethene
     molecules (the simplest conjugated molecule with two carbon atoms); this is supposed to represent the stabilization
     of conjugation.
     :return: a floating-point value representing the change in energy between E_total and n_ethene molecules.
     """
 
-    n_ethene = n/2 # calculates the number of ethene molecules needed to approximate the energy difference caused by
+    n_ethene = (n/2) * -2 # calculates the number of ethene molecules needed to approximate the energy difference caused by
     # conjugation -- ethene has two carbon atoms thus n / 2 yields the number of ethene molecules that approximate the system.
-    E_stabilization = E_total - n_ethene * 2 * alpha
+    E_stabilization = E_total - n_ethene
     return E_stabilization
 
 def HMO_calculation1(n, num_Pi_electrons):
     """
-    Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified molecule.
+    Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified linear molecule.
+    :param n: number of carbon atoms within the molecule
+    :param num_Pi_electrons: number of pi electrons within the molecule (2*number of double bonds).
     :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
     """
 
-    adj_mat = generate_adjacency_matrix(n)
+    adj_mat = generate_adjacency_matrix_linear(n)
     huckel_mat = huckel_matrix(adj_mat,alpha = 0, beta = -1)
     energies, orbitals = solve_huckel(huckel_mat)
     E_total = total_pi_energy(energies, num_Pi_electrons)
-    E_stabilization = rel_stability(E_total, n, alpha = 0)
+    E_stabilization = rel_stability(E_total, n)
 
     print(f"E_stabilization = {E_stabilization}")
     return E_stabilization
 
+def HMO_calculation2(n, num_Pi_electrons):
+    """
+    Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified cyclic molecule.
+    :param n: number of carbon atoms within the molecule
+    :param num_Pi_electrons: number of pi electrons within the molecule (2*number of double bonds).
+    :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
+    """
+
+    return E_stabilization
 if __name__ == "__main__":
    """
    Main function where we can test out the algorithm and plot the increase in stabilization as the number of C atoms in
    the conjugated system increases.
-   1) Let's look at how increasing the number of carbons within a molecule increases the relative stability compared to 
+   1) Let's look at how increasing the number of carbons within a linear molecule increases the relative stability compared to 
    n_ethene molecules.
     - First, the E_stabilization will be calculated for 5 conjugated molecules, with increasing numbers of carbon atoms
     and pi electrons. 
     - Second, the E_stabilization as a function of carbon atoms (n) will be plotted to show how increasing conjugation
     lowers the energy of the molecule. The lower the energy of the molecule compared to n/2 number of ethene molecules, 
     the more negative E_stabilization will be.
+    
+   2) Now, we can investigate the role of conjugation in stabilizing a cyclic conjugated molecule. Examples of cyclic
+   conjugated molecules are 
+   
+   3) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
+   correctly, a few test cases have been created within the main function. 
+   - a) This test case calculates the molecular orbital energy of ethene, the molecule being used within the E_stabilization 
+   calculations. The analytical HMO theory solution for ethene is 2𝛽, thus the expected outcome after running the test 
+   case should be E_stabilization = -2.0
+   - b) This test case calculates the molecular orbital energy of an incredibly long molecule. It ensures that the code
+   is stable when calculating large determinants.
    """
    # 1a) Calculate E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
    ethene = HMO_calculation1(2,2) # n = 2, pi electrons = 2
@@ -197,6 +234,27 @@ if __name__ == "__main__":
 
    plt.savefig('Conjugation stabilization vs number of carbon atoms.png')
    plt.show()
+
+   # 3a) Test Case: Ethene ( n = 2, num_Pi_electrons = 2)
+
+   # expected_energy = -2.0
+   # calculated_energy = HMO_calculation1(2,2)
+   # if expected_energy == calculated_energy:
+   #     print(f"Test passed, the calculated energy = {calculated_energy} = {expected_energy}")
+   # else:
+   #     print(f"Test failed, expected {expected_energy} but calculated {calculated_energy}")
+
+   # 3b) Test Case: 16-carbon long conjugated molecule (n = 16, num_Pi_electrons = 16)
+   # calculated_energy = HMO_calculation1(16,16)
+   # assert isinstance(calculated_energy, (int, float, np.floating)),\
+   #         "Test failed: calculated energy is not a number"
+   # print(f"Long chain molecule test has passed! Energy = {calculated_energy}")
+
+
+
+
+
+
 
 
 
