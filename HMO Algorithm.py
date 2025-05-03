@@ -190,6 +190,11 @@ def HMO_calculation2(n, num_Pi_electrons):
     :param num_Pi_electrons: number of pi electrons within the molecule (2*number of double bonds).
     :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
     """
+    adj_mat = generate_adjacency_matrix_cyclic(n)
+    huckel_mat = huckel_matrix(adj_mat, alpha=0, beta=-1)
+    energies, orbitals = solve_huckel(huckel_mat)
+    E_total = total_pi_energy(energies, num_Pi_electrons)
+    E_stabilization = rel_stability(E_total, n)
 
     return E_stabilization
 if __name__ == "__main__":
