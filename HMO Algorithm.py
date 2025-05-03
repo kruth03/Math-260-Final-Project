@@ -166,16 +166,26 @@ def rel_stability(E_total, n):
     E_stabilization = E_total - n_ethene
     return E_stabilization
 
-def HMO_calculation1(n, num_Pi_electrons):
+def HMO_calculation(n, num_Pi_electrons, mode = 'linear'):
     """
     Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified linear molecule.
     :param n: number of carbon atoms within the molecule
     :param num_Pi_electrons: number of pi electrons within the molecule (2*number of double bonds).
+    :param mode: allows the user to input what kind of molecule is being investigated (linear, cyclic) which dictates
+    how the adjacency matrix is created/which helper function is used.
     :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
     """
+    if mode == 'linear':
+        adj_mat = generate_adjacency_matrix_linear(n) # if the user inputs 'linear', then the linear adjacency helper
+        # function is used to create the adjacency matrix.
+    elif mode == 'cyclic':
+        adj_mat = generate_adjacency_matrix_cyclic(n) # if the user inputs 'cyclic', then the cyclic adjacency helper
+        # function is used to create the adjacency matrix.
+    else:
+        adj_mat = adjacency_matrix(n) # if no input is given for the mode, then the user can manually input the molecule's
+        # adjacency matrix.
 
-    adj_mat = generate_adjacency_matrix_linear(n)
-    huckel_mat = huckel_matrix(adj_mat,alpha = 0, beta = -1)
+    huckel_mat = huckel_matrix(adj_mat, alpha=0, beta=-1)
     energies, orbitals = solve_huckel(huckel_mat)
     E_total = total_pi_energy(energies, num_Pi_electrons)
     E_stabilization = rel_stability(E_total, n)
@@ -183,24 +193,11 @@ def HMO_calculation1(n, num_Pi_electrons):
     print(f"E_stabilization = {E_stabilization}")
     return E_stabilization
 
-def HMO_calculation2(n, num_Pi_electrons):
-    """
-    Call one function that will perform the entire Huckel Molecular Orbital calculations for a specified cyclic molecule.
-    :param n: number of carbon atoms within the molecule
-    :param num_Pi_electrons: number of pi electrons within the molecule (2*number of double bonds).
-    :return: E_stabilization (energy stabilization for conjugation compared to n_ethene molecules)
-    """
-    adj_mat = generate_adjacency_matrix_cyclic(n)
-    huckel_mat = huckel_matrix(adj_mat, alpha=0, beta=-1)
-    energies, orbitals = solve_huckel(huckel_mat)
-    E_total = total_pi_energy(energies, num_Pi_electrons)
-    E_stabilization = rel_stability(E_total, n)
-
-    return E_stabilization
 if __name__ == "__main__":
    """
    Main function where we can test out the algorithm and plot the increase in stabilization as the number of C atoms in
-   the conjugated system increases.
+   the conjugated system increases, test the functions, and explore the algorithm in general!
+   
    1) Let's look at how increasing the number of carbons within a linear molecule increases the relative stability compared to 
    n_ethene molecules.
     - First, the E_stabilization will be calculated for 5 conjugated molecules, with increasing numbers of carbon atoms
@@ -209,8 +206,9 @@ if __name__ == "__main__":
     lowers the energy of the molecule. The lower the energy of the molecule compared to n/2 number of ethene molecules, 
     the more negative E_stabilization will be.
     
-   2) Now, we can investigate the role of conjugation in stabilizing a cyclic conjugated molecule. Examples of cyclic
-   conjugated molecules are 
+   2) Now, we can investigate the role of conjugation in stabilizing a cyclic conjugated molecule. 
+   - E_stabilization will be calculated for each cyclic molecule, with increasing numbers of carbon atoms and pi electrons.
+   - E_stabilization vs number of carbon atoms will then be plotted. 
    
    3) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
    correctly, a few test cases have been created within the main function. 
@@ -221,12 +219,12 @@ if __name__ == "__main__":
    is stable when calculating large determinants.
    """
    # 1a) Calculate E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
-   ethene = HMO_calculation1(2,2) # n = 2, pi electrons = 2
-   butadiene = HMO_calculation1(4,4) # n = 4, pi electrons = 4
-   hexatriene = HMO_calculation1(6,6) # n = 6, pi electrons = 6
-   octatetraene = HMO_calculation1(8,8) # n = 8, pi electrons = 8
-   decapentaene = HMO_calculation1(10,10) # n = 10, pi electrons = 10
-   dodecahexaene = HMO_calculation1(12,12) # n = 12, pi electrons = 12
+   ethene = HMO_calculation(2,2, 'linear') # n = 2, pi electrons = 2
+   butadiene = HMO_calculation(4,4,'linear') # n = 4, pi electrons = 4
+   hexatriene = HMO_calculation(6,6, 'linear') # n = 6, pi electrons = 6
+   octatetraene = HMO_calculation(8,8, 'linear') # n = 8, pi electrons = 8
+   decapentaene = HMO_calculation(10,10, 'linear') # n = 10, pi electrons = 10
+   dodecahexaene = HMO_calculation(12,12, 'linear') # n = 12, pi electrons = 12
 
     # 1b) Plot E_stabilization versus number of carbon atoms (n)
    E_values = np.array([ethene, butadiene, hexatriene, octatetraene, decapentaene, dodecahexaene])
