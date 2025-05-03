@@ -168,7 +168,8 @@ def rel_stability(E_total, n):
     of conjugation.
     :return: a floating-point value representing the change in energy between E_total and n_ethene molecules.
     """
-    beta = -1
+    beta = -1 # physical representation of the resonance integral (which lowers the energy of the system). By convention,
+    # lower energy is represented by negative values.
     n_ethene = n * beta # calculates the number of ethene molecules needed to approximate the energy difference caused by
     # conjugation -- ethene has two carbon atoms thus n / 2 yields the number of ethene molecules that approximate the system.
     print(f"the energy of n_ethene molecules = {n_ethene}")
@@ -194,10 +195,11 @@ def HMO_calculation(n, num_Pi_electrons, mode = 'linear'):
         adj_mat = adjacency_matrix(n) # if no input is given for the mode, then the user can manually input the molecule's
         # adjacency matrix.
 
-    huckel_mat = huckel_matrix(adj_mat, alpha=0, beta=-1)
-    energies, orbitals = solve_huckel(huckel_mat)
-    E_total = total_pi_energy(energies, num_Pi_electrons)
-    E_stabilization = rel_stability(E_total, n)
+    huckel_mat = huckel_matrix(adj_mat, alpha=0, beta=-1) # calculate the huckel matrix using the predefined helper function.
+    energies, orbitals = solve_huckel(huckel_mat) # calculate the energies and orbitals via the predefined helper function.
+    E_total = total_pi_energy(energies, num_Pi_electrons) # calculate the total pi-molecular energy via the predefined helper function.
+    E_stabilization = rel_stability(E_total, n) # calculate the relative stability of the molecule compared to n/2-ethene molecules
+    # using the predefined helper function.
 
     print(f"E_stabilization = {E_stabilization}")
     return E_stabilization
@@ -217,18 +219,23 @@ if __name__ == "__main__":
     
    2) Now, we can investigate the role of conjugation in stabilizing a cyclic conjugated molecule. 
    - E_stabilization will be calculated for each cyclic molecule, with increasing numbers of carbon atoms and pi electrons.
+   - Then, E_stabilization as a function of carbon atoms (n) will be plotted to show how increasing conjugation (generally)
+   lowers the energy of the molecule. Keep note of two special cases where n = 6 and n = 7.
    
    3) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
    correctly, a few test cases have been created within the main function. 
    - a) This test case calculates the molecular orbital energy of ethene, the molecule being used within the E_stabilization 
    calculations. The analytical HMO theory solution for ethene is 2𝛽, thus the expected outcome after running the test 
-   case should be E_stabilization = -2.0
+   case should be E_total = -2.0 and E_stabilization = 0.0
    - b) This test case calculates the molecular orbital energy of an incredibly long molecule. It ensures that the code
-   is stable when calculating large determinants.
+   is stable when calculating large determinants and adding small values together. 
+   - c) This test case calculates the pi-molecular orbital energy of benzene, a well-studied molecule that has well-characterized
+   approximate solutions in the literature for its E_total (-8.0) and E_stabilization (-2.0) compared to n_ethene molecules. 
    """
    # assign beta = -1
    beta = -1
-   print("=== Linear Conjugated Molecules ===\n")
+
+   print("\n=== Linear Conjugated Molecules ===\n")
    # 1a) Calculate E_stabilization between LINEAR conjugated molecules with Ethene being the zero-point of energy.
    ethene = HMO_calculation(2,2, 'linear') # n = 2, pi electrons = 2
    butadiene = HMO_calculation(4,4,'linear') # n = 4, pi electrons = 4
@@ -245,10 +252,10 @@ if __name__ == "__main__":
    plt.ylabel('E_stabilization')
    plt.title("Linear Conjugation Stabilization vs the Number of Carbon Atoms")
    plt.grid(True)
-
    # plt.savefig('Linear conjugation stabilization vs number of carbon atoms.png')
    plt.show()
-   print("=== Cyclic Conjugated Molecules ===\n")
+
+   print("\n=== Cyclic Conjugated Molecules ===\n")
    # 2a) Calculate E_stabilization between CYCLIC conjugated molecules and n ethene molecules.
    cyclopropenyl_cation = HMO_calculation(3,2, 'cyclic')
    benzene = HMO_calculation(6,6,'cyclic')
@@ -263,15 +270,16 @@ if __name__ == "__main__":
    plt.ylabel('E_stabilization')
    plt.title("Cyclic Conjugation Stabilization vs the Number of Carbon Atoms")
    plt.grid(True)
-   plt.savefig('Cyclic conjugation stabilization vs number of carbon atoms')
+   # plt.savefig('Cyclic conjugation stabilization vs number of carbon atoms')
    plt.show()
 
-   # 3a) Test Case: Ethene ( n = 2, num_Pi_electrons = -2)
+   print("\n=== Optional Test Cases ===\n")
+   # 3a) Test Case: Ethene ( n = 2, num_Pi_electrons = 2)
 
-   # expected_energy = -2
+   # expected_energy = 0
    # calculated_energy = HMO_calculation(2,2,'linear')
-   # if expected_energy == calculated_energy:
-   #     print(f"Test passed, the calculated energy = {calculated_energy} = {expected_energy}")
+   # if np.isclose(expected_energy, calculated_energy, atol = 1e-15):
+   #     print(f"Linear HMO Test passed, the calculated stabilization energy = {calculated_energy} = {expected_energy}")
    # else:
    #     print(f"Test failed, expected {expected_energy} but calculated {calculated_energy}")
 
@@ -279,7 +287,16 @@ if __name__ == "__main__":
    # calculated_energy = HMO_calculation(16,16,'linear')
    # assert isinstance(calculated_energy, (int, float, np.floating)),\
    #         "Test failed: calculated energy is not a number"
-   # print(f"Long chain molecule test has passed! Energy = {calculated_energy}")
+   # print(f"Long chain molecule test has passed! Stabilization Energy = {calculated_energy}")
+
+   # 3c) Test Case: Cyclic molecule, benzene (n = 6, num_Pi_electrons = 6)
+   # expected_energy = -2
+   # calculated_energy = HMO_calculation(6,6,'cyclic')
+   # if np.isclose(expected_energy, calculated_energy, atol = 1e-15):
+   #     print(f"Cyclic HMO Test passed, the calculated stabilization energy = {calculated_energy} = {expected_energy}")
+   # else:
+   #     print(f"Test failed, expected {expected_energy} but calculated {calculated_energy}")
+   #
 
 
 

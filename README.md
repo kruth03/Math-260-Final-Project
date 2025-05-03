@@ -83,6 +83,7 @@ In HMO theory, several key assumptions are made to simplify the determinant even
 As the number of atoms in a conjugated system increases, calculating π-molecular orbital energies by hand becomes difficult. This project implements an algorithm in Python to: 
 
 1. Build and solve the Hückel matrix for any conjugated system with n atoms 
+   a. Subgoal: Allow for user generated input of any molecule (custom adjacency matrix).
 2. Output the TOTAL molecular orbital energy for the molecule
 3. Compare the energy of the system to the sum of n-ethene’s π-MO energies (as a reference), 
 4. Analyze how conjugation affects molecular stability—does it increase linearly, exponentially, or neither? 
@@ -95,6 +96,7 @@ As the number of atoms in a conjugated system increases, calculating π-molecula
 
 ## Features 
 The following functions and methods are implemented in the HMO algorithm: 
+1. 
 
 ## Usage
 For instance, let's look at a linear 4 atom example, 1,3-butadiene: 
@@ -123,24 +125,32 @@ the number of pi electrons (num_Pi_electrons), and leave the "mode" empty, like 
 
 molecule_of_choice = HMO(n, num_Pi_electrons,  )
 
+You will then be prompted to enter the adjacency matrix by hand (row by row), according to the connectivity of the molecule. If atom 1 and 2 are connected, the (1,2) and (2,1) 
+entries should be populated with a 1. Any atom that is not connected to the atom of choice should be marked with a 0.  
 
 ## Testing 
 To ensure the functions and helper functions are working correctly, consider the following test case (which is actually available in the main function): 
 
-test_case 1: HMO_calculation1(2,2)
+**test_case 1:** HMO_calculation1(2,2, 'linear')
 
 Ethene, the molecule that is used to calculate the E_stabilization values in HMO_calculation1(n, num_Pi_electrons) and HMO_calculation2(n, num_Pi_electrons), has an analytical HMO Theory solution that can be found easily on the internet. Ethene has two carbon atoms and two pi-electrons within its system of conjugation, therefore the Huckel Matrix would be a 2 x 2 matrix. The well-characterized pi-molecular orbital energy for ethene is 2beta. 
 In this algorithm, 𝛽 = -1. Therefore, by running: HMO_calculation1(2,2) and receiving an output of E_stabilization = -2.0, the helper functions and HMO_calculation1() function can be considered correct.
 
 ![ethene.png](Images%20and%20Equations/ethene.png)
 
-The lewis structure representation of ethene (_from: Chemistry LibreTexts_)
+The lewis structure representation of ethene (**_from: Chemistry LibreTexts_**)
 
-test case 2: HMO_calculation(16,16,'linear')
+**test case 2:** HMO_calculation(16,16,'linear')
 This case tests the stability of the functions and the helper functions to determine if they are able to calculate large determinants, and handle small value calculations.
 
-test case 3: HMO_calculation()
-
+**test case 3:** HMO_calculation(6, 6, 'cyclic')
+This cases tests the cyclic mode of the HMO_calculation() function, and by association, the generate_adjacency_matrix_cyclic()
+function. There is a well-characterized HMO Theory solution for benzene, a cyclic conjugated (aromatic) molecule with 6 carbon atoms (n) and
+6 pi-electrons (num_Pi_electrons). In literature, the relative E_total for benzene = -8.0, and the E_stabilization = -2.0 
+compared to n/2 ethene molecules. Since this algorithm is giving approximate solutions to matrices with large values of n,
+the np.isclose function is being used to account for machine epsilon errors.
+![benzene.png](Images%20and%20Equations/benzene.png)
+Skeletal structure representation of benzene (_**from: SigmaAldrich**_)
 
 **References:**
 
@@ -149,6 +159,7 @@ test case 3: HMO_calculation()
 
 (4) Structure and Bonding in Ethene: The \(\pi\) Bond. Chemistry LibreTexts. https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkenes/Properties_of_Alkenes/Structure_and_Bonding_in_Ethene-The_Pi_Bond.
 
+(5) Sigma Aldrich. NMR Chemical Shifts of Impurities. Merck 2025.
 
 ## Authors and acknowledgments
 I want to thank Dr. Crifo for an amazing semester of Math 260 and for teaching me about the awesome-ness of Python!
