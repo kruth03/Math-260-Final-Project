@@ -147,6 +147,7 @@ def total_pi_energy(energies, num_Pi_electrons):
             E_total += np.sum(energies[deg_index[:num_Pi_electrons]])
             num_Pi_electrons = 0
         i += num_deg
+
     print(f"the total π-molecular orbital energy for the molecule is {E_total}")
 
     return E_total
@@ -160,9 +161,10 @@ def rel_stability(E_total, n):
     of conjugation.
     :return: a floating-point value representing the change in energy between E_total and n_ethene molecules.
     """
-
-    n_ethene = (n/2) * -2 # calculates the number of ethene molecules needed to approximate the energy difference caused by
+    beta = -1
+    n_ethene = n * beta # calculates the number of ethene molecules needed to approximate the energy difference caused by
     # conjugation -- ethene has two carbon atoms thus n / 2 yields the number of ethene molecules that approximate the system.
+    print(f"the energy of n_ethene molecules = {n_ethene}")
     E_stabilization = E_total - n_ethene
     return E_stabilization
 
@@ -208,9 +210,15 @@ if __name__ == "__main__":
     
    2) Now, we can investigate the role of conjugation in stabilizing a cyclic conjugated molecule. 
    - E_stabilization will be calculated for each cyclic molecule, with increasing numbers of carbon atoms and pi electrons.
-   - E_stabilization vs number of carbon atoms will then be plotted. 
    
-   3) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
+   
+    
+   3) For fun: another important concept in chemistry is called aromaticity. Aromatic compounds like benzene are incredibly stable
+   compared to n ethene molecules. However, there are also molecules which are considered anti-aromatic. These molecules
+   are incredibly UNstable, and  have a larger total pi-molecular orbital energy than n-ethene atoms. Let's look at the
+   following anti-aromatic compounds to see how unstable they are: cyclopentadienyl cation, cyclobutadiene, and pentalene
+   
+   4) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
    correctly, a few test cases have been created within the main function. 
    - a) This test case calculates the molecular orbital energy of ethene, the molecule being used within the E_stabilization 
    calculations. The analytical HMO theory solution for ethene is 2𝛽, thus the expected outcome after running the test 
@@ -218,7 +226,10 @@ if __name__ == "__main__":
    - b) This test case calculates the molecular orbital energy of an incredibly long molecule. It ensures that the code
    is stable when calculating large determinants.
    """
-   # 1a) Calculate E_stabilization between LINEAR conjugated molecules with more than 2 carbons (Ethene)
+   # assign beta = -1
+   beta = -1
+
+   # 1a) Calculate E_stabilization between LINEAR conjugated molecules with Ethene being the zero-point of energy.
    ethene = HMO_calculation(2,2, 'linear') # n = 2, pi electrons = 2
    butadiene = HMO_calculation(4,4,'linear') # n = 4, pi electrons = 4
    hexatriene = HMO_calculation(6,6, 'linear') # n = 6, pi electrons = 6
@@ -235,20 +246,29 @@ if __name__ == "__main__":
    plt.title("Conjugation Stabilization vs the Number of Carbon Atoms")
    plt.grid(True)
 
-   plt.savefig('Conjugation stabilization vs number of carbon atoms.png')
+   # plt.savefig('Conjugation stabilization vs number of carbon atoms.png')
    plt.show()
 
-   # 3a) Test Case: Ethene ( n = 2, num_Pi_electrons = 2)
+   # 2) Calculate E_stabilization between CYCLIC conjugated molecules and n ethene molecules.
 
-   # expected_energy = -2.0
-   # calculated_energy = HMO_calculation1(2,2)
+   # 3) Investigating anti-aromatic compounds to see how relatively UNstable they are compared to n ethene molecules.
+
+   print("=== Antiaromatic Compounds ===")
+   cyclopentadienyl_cation = HMO_calculation(5, 4, 'cyclic')
+   cyclobutadiene = HMO_calculation(4,4,'cyclic')
+   pentalene = HMO_calculation(8,8, 'cyclic')
+
+   # 4a) Test Case: Ethene ( n = 2, num_Pi_electrons = -2)
+
+   # expected_energy = -2
+   # calculated_energy = HMO_calculation1(2,2,'linear')
    # if expected_energy == calculated_energy:
    #     print(f"Test passed, the calculated energy = {calculated_energy} = {expected_energy}")
    # else:
    #     print(f"Test failed, expected {expected_energy} but calculated {calculated_energy}")
 
-   # 3b) Test Case: 16-carbon long conjugated molecule (n = 16, num_Pi_electrons = 16)
-   # calculated_energy = HMO_calculation1(16,16)
+   # 4b) Test Case: 16-carbon long conjugated molecule (n = 16, num_Pi_electrons = 16)
+   # calculated_energy = HMO_calculation1(16,16,'linear')
    # assert isinstance(calculated_energy, (int, float, np.floating)),\
    #         "Test failed: calculated energy is not a number"
    # print(f"Long chain molecule test has passed! Energy = {calculated_energy}")
