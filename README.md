@@ -126,12 +126,17 @@ approximate the system as isolated (rather than conjugated) π-bonds, yielding E
 ## Usage
 For instance, let's look at a linear 4 atom example, 1,3-butadiene: 
 ![butadiene.png](Images%20and%20Equations/butadiene.png)
+Numbered lewis structure representation of 1,3-butadiene (**_from: Molecule of the Month - Butadiene_**)
+
+
 1,3-butadiene has n = 4 carbon atoms, and two π-bonds (so 4 π-electrons). 
 To calculate the relative stability of 1,3-butadiene in comparison to n/2 ethene molecules, let n = 4 and num_Pi_electrons = 4. 
 Thus, call the HMO_calculation1(4,4,'linear') function, which is specific for calculating the stabilization energy of LINEAR molecules.
 
 You should see the following output in the local terminal:
 ![HMO_butadiene_output.png](Images%20and%20Equations/HMO_butadiene_output.png)
+
+
 However, for those that are not as familiar with organic chemistry, there are already pre-determined examples written in a main function at the end of the HMO Algorithm: 
 1) Example 1 allows the user to calculate the E_stabilization energies for a series of linear conjugated molecules with 
 an increasing number of carbon atoms. E_stabilization vs n (number of carbon atoms) is plotted and saved as a figure so
@@ -179,14 +184,19 @@ Skeletal structure representation of benzene (_**from: SigmaAldrich**_)
 
 **References:**
 
-(3) 4.13C: Hückel MO Theory. Chemistry LibreTexts. https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/04%3A_Experimental_techniques/4.13%3A_Computational_Methods/4.13C%3A_Huckel_MO_Theory.
+(1)Gevorg, D. S. Conjugated, Cumulated, and Isolated Dienes. Chemistry Steps. https://www.chemistrysteps.com/resonance-and-conjugated-dienes/.  
+
+(2)Donald Allen Macquarrie; John Douglas Simon. Physical Chemistry: A Molecular Approach; Sausalito, Calif. Univ. Science Books, 1997. 
+
+(3) May, P. Butadiene - Molecule of the Month June 2015 [Archived Version]. 2017. https://doi.org/10.6084/m9.figshare.5259811.v1.
+
+(4) 4.13C: Hückel MO Theory. Chemistry LibreTexts. https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_(Housecroft)/04%3A_Experimental_techniques/4.13%3A_Computational_Methods/4.13C%3A_Huckel_MO_Theory.
 
 
-(4) Structure and Bonding in Ethene: The \(\pi\) Bond. Chemistry LibreTexts. https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkenes/Properties_of_Alkenes/Structure_and_Bonding_in_Ethene-The_Pi_Bond.
+(5) Structure and Bonding in Ethene: The \(\pi\) Bond. Chemistry LibreTexts. https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkenes/Properties_of_Alkenes/Structure_and_Bonding_in_Ethene-The_Pi_Bond.
 
-(5) Sigma Aldrich. NMR Chemical Shifts of Impurities. Merck 2025.
+(6) Sigma Aldrich. NMR Chemical Shifts of Impurities. Merck 2025.
 
 ## Authors and acknowledgments
 I want to thank Dr. Crifo for an amazing semester of Math 260 and for teaching me about the awesome-ness of Python!
-
 
