@@ -179,6 +179,8 @@ function. There is a well-characterized HMO Theory solution for benzene, a cycli
 6 pi-electrons (num_Pi_electrons). In literature, the relative E_total for benzene = -8.0, and the E_stabilization = -2.0 
 compared to n/2 ethene molecules. Since this algorithm is giving approximate solutions to matrices with large values of n,
 the np.isclose function is being used to account for machine epsilon errors.
+
+
 ![benzene.png](Images%20and%20Equations/benzene.png)
 Skeletal structure representation of benzene (_**from: SigmaAldrich**_)
 
