@@ -83,7 +83,7 @@ In HMO theory, several key assumptions are made to simplify the determinant even
 As the number of atoms in a conjugated system increases, calculating π-molecular orbital energies by hand becomes difficult. This project implements an algorithm in Python to: 
 
 1. Build and solve the Hückel matrix for any conjugated system with n atoms 
-2. Output the molecular orbital energies, 
+2. Output the TOTAL molecular orbital energy for the molecule
 3. Compare the energy of the system to the sum of n-ethene’s π-MO energies (as a reference), 
 4. Analyze how conjugation affects molecular stability—does it increase linearly, exponentially, or neither? 
 
@@ -101,7 +101,7 @@ For instance, let's look at a linear 4 atom example, 1,3-butadiene:
 ![butadiene.png](Images%20and%20Equations/butadiene.png)
 1,3-butadiene has n = 4 carbon atoms, and two π-bonds (so 4 π-electrons). 
 To calculate the relative stability of 1,3-butadiene in comparison to n/2 ethene molecules, let n = 4 and num_Pi_electrons = 4. 
-Thus, call the HMO_calculation1(4,4) function, which is specific for calculating the stabilization energy of LINEAR molecules.
+Thus, call the HMO_calculation1(4,4,'linear') function, which is specific for calculating the stabilization energy of LINEAR molecules.
 
 You should see the following output in the local terminal:
 ![HMO_butadiene_output.png](Images%20and%20Equations/HMO_butadiene_output.png)
@@ -115,14 +115,19 @@ the user can visualize what kind of relationship E_stabilization has with an inc
 plots the result vs the number of carbon atoms (n). 
 
 
-3) Example 3 is actually a test case. To run the test case, uncomment the line of code!
+3) Example 3 includes a few test cases. To run the test cases, uncomment the lines of code!
 
+If you would like to input a specific molecule that you are interested in by hand, simply determine n (number of carbon atoms), 
+the number of pi electrons (num_Pi_electrons), and leave the "mode" empty, like this:
+
+
+molecule_of_choice = HMO(n, num_Pi_electrons,  )
 
 
 ## Testing 
 To ensure the functions and helper functions are working correctly, consider the following test case (which is actually available in the main function): 
 
-test_case = HMO_calculation1(2,2)
+test_case 1: HMO_calculation1(2,2)
 
 Ethene, the molecule that is used to calculate the E_stabilization values in HMO_calculation1(n, num_Pi_electrons) and HMO_calculation2(n, num_Pi_electrons), has an analytical HMO Theory solution that can be found easily on the internet. Ethene has two carbon atoms and two pi-electrons within its system of conjugation, therefore the Huckel Matrix would be a 2 x 2 matrix. The well-characterized pi-molecular orbital energy for ethene is 2beta. 
 In this algorithm, 𝛽 = -1. Therefore, by running: HMO_calculation1(2,2) and receiving an output of E_stabilization = -2.0, the helper functions and HMO_calculation1() function can be considered correct.
@@ -131,6 +136,11 @@ In this algorithm, 𝛽 = -1. Therefore, by running: HMO_calculation1(2,2) and r
 
 The lewis structure representation of ethene (_from: Chemistry LibreTexts_)
 
+test case 2: HMO_calculation(16,16,'linear')
+This case tests the stability of the functions and the helper functions to determine if they are able to calculate large determinants, and handle small value calculations.
+
+test case 3: HMO_calculation()
+
 
 **References:**
 
@@ -138,6 +148,8 @@ The lewis structure representation of ethene (_from: Chemistry LibreTexts_)
 
 
 (4) Structure and Bonding in Ethene: The \(\pi\) Bond. Chemistry LibreTexts. https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkenes/Properties_of_Alkenes/Structure_and_Bonding_in_Ethene-The_Pi_Bond.
+
+
 ## Authors and acknowledgments
 I want to thank Dr. Crifo for an amazing semester of Math 260 and for teaching me about the awesome-ness of Python!
 

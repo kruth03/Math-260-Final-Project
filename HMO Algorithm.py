@@ -269,14 +269,14 @@ if __name__ == "__main__":
    # 3a) Test Case: Ethene ( n = 2, num_Pi_electrons = -2)
 
    # expected_energy = -2
-   # calculated_energy = HMO_calculation1(2,2,'linear')
+   # calculated_energy = HMO_calculation(2,2,'linear')
    # if expected_energy == calculated_energy:
    #     print(f"Test passed, the calculated energy = {calculated_energy} = {expected_energy}")
    # else:
    #     print(f"Test failed, expected {expected_energy} but calculated {calculated_energy}")
 
    # 3b) Test Case: 16-carbon long conjugated molecule (n = 16, num_Pi_electrons = 16)
-   # calculated_energy = HMO_calculation1(16,16,'linear')
+   # calculated_energy = HMO_calculation(16,16,'linear')
    # assert isinstance(calculated_energy, (int, float, np.floating)),\
    #         "Test failed: calculated energy is not a number"
    # print(f"Long chain molecule test has passed! Energy = {calculated_energy}")
