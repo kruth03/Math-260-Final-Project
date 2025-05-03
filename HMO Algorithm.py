@@ -105,10 +105,10 @@ def solve_huckel(huckel_matrix):
     :return: a tuple of eigenvalues and eigenvectors (the eigenvalues represent the MO energies, and the eigenvectors
     represent the MOs themselves).
     """
-    energies, orbitals = np.linalg.eigh(huckel_matrix) # the numpy linalg.eigh function solves for the eigenvalues and
+    energies = np.linalg.eigh(huckel_matrix) # the numpy linalg.eigh function solves for the eigenvalues and
     # eigenvectors of the input matrix. In this case, the eigenvalues are the energies of the molecular orbitals, which
     # are the eigenvectors.
-    return (energies, orbitals)
+    return energies
 
 def total_pi_energy(energies, num_Pi_electrons):
     """
@@ -118,18 +118,25 @@ def total_pi_energy(energies, num_Pi_electrons):
     conjugated system will be calculated (i.e. only two electrons per MO, filling lowest orbital to highest orbital).
     :return: A floating-point value sum of the total π-molecular orbital energy (E_total)
     """
+    """
+       :param energies: numpy array of MO energies (eigenvalues)
+       :param num_Pi_electrons: an integer float of the molecule's number of pi electrons.
+       function: using ideas from quantum mechanics (the Pauli Exclusion and Aufbau Principles), the total energy of the pi
+       conjugated system will be calculated (i.e. only two electrons per MO, filling lowest orbital to highest orbital).
+       :return: A floating-point value sum of the total π-molecular orbital energy (E_total)
+       """
     # In symmetric molecules, sometimes molecular orbitals can be degenerate or have the same energy. In this case, the
     # orbitals fill according to Hund's rule, which means putting one electron in each degenerate MO and then pairing.
 
     n = len(energies)
-    tol = 1e-16 # tolerance (machine epsilon) difference between energies that classifies orbitals as degenerate.
+    tol = 1e-16  # tolerance (machine epsilon) difference between energies that classifies orbitals as degenerate.
     E_total = 0
     i = 0
 
     while num_Pi_electrons > 0 and i < n:
         # find degenerate orbitals (orbitals with the same energy/eigenvalue)
         deg_index = [i]
-        for j in range(i+1, n):
+        for j in range(i + 1, n):
             if abs(energies[j] - energies[i]) < tol:
                 deg_index.append(j)
             else:
@@ -138,11 +145,11 @@ def total_pi_energy(energies, num_Pi_electrons):
         if num_Pi_electrons >= 2 * num_deg:
             # Fill all degenerate orbitals
             E_total += 2 * np.sum(energies[deg_index])
-            num_Pi_electrons -= 2 * num_deg # recalculate the number of remaining pi electrons after filling.
+            num_Pi_electrons -= 2 * num_deg  # recalculate the number of remaining pi electrons after filling.
         elif num_Pi_electrons >= num_deg:
             # fill degenerate orbital with 1 electron (in accordance with Hund's rule).
             E_total += np.sum(energies[deg_index])
-            num_Pi_electrons -= num_deg # recalculate the number of pi electrons remaining after filling (with only 1 e-).
+            num_Pi_electrons -= num_deg  # recalculate the number of pi electrons remaining after filling (with only 1 e-).
         else:
             E_total += np.sum(energies[deg_index[:num_Pi_electrons]])
             num_Pi_electrons = 0
@@ -211,14 +218,7 @@ if __name__ == "__main__":
    2) Now, we can investigate the role of conjugation in stabilizing a cyclic conjugated molecule. 
    - E_stabilization will be calculated for each cyclic molecule, with increasing numbers of carbon atoms and pi electrons.
    
-   
-    
-   3) For fun: another important concept in chemistry is called aromaticity. Aromatic compounds like benzene are incredibly stable
-   compared to n ethene molecules. However, there are also molecules which are considered anti-aromatic. These molecules
-   are incredibly UNstable, and  have a larger total pi-molecular orbital energy than n-ethene atoms. Let's look at the
-   following anti-aromatic compounds to see how unstable they are: cyclopentadienyl cation, cyclobutadiene, and pentalene
-   
-   4) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
+   3) Testing the algorithm. This code has been commented out, however, to ensure that the algorithm is running
    correctly, a few test cases have been created within the main function. 
    - a) This test case calculates the molecular orbital energy of ethene, the molecule being used within the E_stabilization 
    calculations. The analytical HMO theory solution for ethene is 2𝛽, thus the expected outcome after running the test 
@@ -251,14 +251,7 @@ if __name__ == "__main__":
 
    # 2) Calculate E_stabilization between CYCLIC conjugated molecules and n ethene molecules.
 
-   # 3) Investigating anti-aromatic compounds to see how relatively UNstable they are compared to n ethene molecules.
-
-   print("=== Antiaromatic Compounds ===")
-   cyclopentadienyl_cation = HMO_calculation(5, 4, 'cyclic')
-   cyclobutadiene = HMO_calculation(4,4,'cyclic')
-   pentalene = HMO_calculation(8,8, 'cyclic')
-
-   # 4a) Test Case: Ethene ( n = 2, num_Pi_electrons = -2)
+   # 3a) Test Case: Ethene ( n = 2, num_Pi_electrons = -2)
 
    # expected_energy = -2
    # calculated_energy = HMO_calculation1(2,2,'linear')
@@ -267,7 +260,7 @@ if __name__ == "__main__":
    # else:
    #     print(f"Test failed, expected {expected_energy} but calculated {calculated_energy}")
 
-   # 4b) Test Case: 16-carbon long conjugated molecule (n = 16, num_Pi_electrons = 16)
+   # 3b) Test Case: 16-carbon long conjugated molecule (n = 16, num_Pi_electrons = 16)
    # calculated_energy = HMO_calculation1(16,16,'linear')
    # assert isinstance(calculated_energy, (int, float, np.floating)),\
    #         "Test failed: calculated energy is not a number"
